@@ -406,14 +406,18 @@ kover {{
             self.assertIn("        add(HomeDestination)\n        add(SettingsDestination)\n", cleaned)
             self.assertIn("                homeEntry()\n                settingsEntry()\n", cleaned)
 
-    def test_clean_profile_journey_uses_bilingual_retained_shell_labels(self) -> None:
+    def test_clean_profile_journey_reuses_tagged_startup_and_bilingual_navigation(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             self.write_preflight_fixture(root)
             self.assertEqual(_clean_critical_journey(root, "com.acme.shop", dry_run=False, journey_source_package=SOURCE_APP_PACKAGE), 1)
             journey = root / "baselineprofile/src/main/java/com/thanhng224/androidcomposebase/baselineprofile/CriticalJourney.kt"
             source = journey.read_text(encoding="utf-8")
-            for label in ("Get Started", "Bắt đầu", "Home", "Trang chủ", "Settings", "Cài đặt", "Appearance", "Giao diện"):
+            self.assertIn("device.awaitHomeAfterLaunch()", source)
+            self.assertIn("By.res(HOME_WELCOME_TAG)", source)
+            self.assertNotIn("Get Started", source)
+            self.assertNotIn("Bắt đầu", source)
+            for label in ("Home", "Trang chủ", "Settings", "Cài đặt", "Appearance", "Giao diện"):
                 self.assertIn(label, source)
 
     def test_full_replacements_cover_current_compose_library_identity(self) -> None:

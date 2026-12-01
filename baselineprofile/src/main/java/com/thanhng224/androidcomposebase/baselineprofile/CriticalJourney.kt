@@ -45,16 +45,7 @@ internal object CriticalJourney {
         device: UiDevice,
         packageName: String,
     ) {
-        // Handle onboarding if displayed on first launch
-        val getStarted = device.findObject(textSelector("Get Started", "Bắt đầu"))
-        if (getStarted != null) {
-            getStarted.click()
-        }
-
-        // Wait for Home screen
-        check(device.wait(Until.hasObject(textSelector("Home", "Trang chủ")), WAIT_TIMEOUT_MS)) {
-            "Home did not appear"
-        }
+        device.awaitHomeAfterLaunch()
 
         // Navigate to the offline weather example
         device.clickOrFail(tabSelector("Demo"), "the Demo tab")
@@ -86,7 +77,7 @@ internal object CriticalJourney {
         device.clickOrFail(tabSelector("Home", "Trang chủ"), "the Home tab")
         check(
             device.wait(
-                Until.hasObject(textSelector("Welcome to your new app", "Chào mừng đến với ứng dụng mới")),
+                Until.hasObject(By.res(HOME_WELCOME_TAG)),
                 WAIT_TIMEOUT_MS,
             ),
         ) {

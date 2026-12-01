@@ -34,8 +34,7 @@ class NavigationBenchmark {
             iterations = 10,
             setupBlock = {
                 startActivityAndWait()
-                device.findObject(By.text(Pattern.compile("Get Started|Bắt đầu")))?.click()
-                check(device.wait(Until.hasObject(By.text(Pattern.compile("Welcome to your new app|Chào mừng đến với ứng dụng mới"))), 15_000))
+                device.awaitHomeAfterLaunch()
                 switchTab(tab, heading)
                 switchTab("Home|Trang chủ", "Welcome to your new app|Chào mừng đến với ứng dụng mới")
             },

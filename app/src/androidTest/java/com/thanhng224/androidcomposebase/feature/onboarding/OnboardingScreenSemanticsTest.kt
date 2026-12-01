@@ -4,11 +4,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.thanhng224.androidcomposebase.R
 import com.thanhng224.androidcomposebase.feature.onboarding.presentation.state.OnboardingUiState
+import com.thanhng224.androidcomposebase.feature.onboarding.presentation.ui.ONBOARDING_CONTINUE_TAG
 import com.thanhng224.androidcomposebase.feature.onboarding.presentation.ui.OnboardingContent
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -36,7 +37,7 @@ class OnboardingScreenSemanticsTest {
             }
         }
 
-        composeRule.onNodeWithText(context.getString(R.string.onboarding_get_started)).performClick()
+        composeRule.onNodeWithTag(ONBOARDING_CONTINUE_TAG).performClick()
         composeRule.runOnIdle { assertTrue(continued) }
         composeRule.onAllNodesWithText(context.getString(R.string.navigation_home)).assertCountEquals(0)
     }

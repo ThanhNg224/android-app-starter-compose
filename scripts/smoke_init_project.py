@@ -118,6 +118,11 @@ def check_clone(clone: Path, scope: str, clean: bool, build: bool) -> None:
         assert (app_dir / "sample/SampleNavigation.kt").is_file()
         assert "sampleEntries()" in main_shell and "addAll(sampleTopLevelDestinations)" in main_shell
 
+    profile_dir = clone / "baselineprofile/src/main/java" / Path(*app_package.split(".")) / "baselineprofile"
+    startup = text(profile_dir / "StartupUi.kt")
+    assert f"package {app_package}.baselineprofile" in startup
+    assert "device.awaitHomeAfterLaunch()" in text(profile_dir / "CriticalJourney.kt")
+
     if scope == "full":
         core_package = f"{app_package}.core"
         assert f'namespace = "{core_package}"' in text(clone / "core/build.gradle.kts")

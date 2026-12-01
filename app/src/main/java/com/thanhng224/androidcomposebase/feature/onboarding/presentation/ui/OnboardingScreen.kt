@@ -27,12 +27,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,6 +47,8 @@ import com.thanhng224.androidcomposebase.core.ui.theme.AndroidComposeBaseTheme
 import com.thanhng224.androidcomposebase.core.ui.theme.Dimens
 import com.thanhng224.androidcomposebase.feature.onboarding.presentation.state.OnboardingUiState
 import com.thanhng224.androidcomposebase.feature.onboarding.presentation.viewmodel.OnboardingViewModel
+
+internal const val ONBOARDING_CONTINUE_TAG = "onboarding_continue"
 
 @Composable
 public fun OnboardingScreen(
@@ -70,7 +74,8 @@ public fun OnboardingContent(
             modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .windowInsetsPadding(WindowInsets.safeDrawing),
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .semantics { testTagsAsResourceId = true },
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -138,7 +143,7 @@ public fun OnboardingContent(
             AppPrimaryButton(
                 text = stringResource(R.string.onboarding_get_started),
                 onClick = onContinue,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag(ONBOARDING_CONTINUE_TAG),
                 enabled = !state.isSaving,
                 isLoading = state.isSaving,
             )

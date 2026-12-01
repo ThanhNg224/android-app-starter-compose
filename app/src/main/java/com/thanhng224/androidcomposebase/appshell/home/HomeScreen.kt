@@ -27,9 +27,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import com.thanhng224.androidcomposebase.R
@@ -49,7 +51,7 @@ private fun HomeContent(modifier: Modifier = Modifier) {
         topBar = {
             AppCenterTopBar(title = stringResource(R.string.app_name))
         },
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
     ) { innerPadding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
@@ -76,7 +78,7 @@ private fun HomeContent(modifier: Modifier = Modifier) {
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.semantics { heading() },
+                            modifier = Modifier.testTag("home_welcome_title").semantics { heading() },
                         )
                         Text(
                             text = stringResource(R.string.home_welcome_body),
