@@ -7,13 +7,24 @@ updates:
       day: "monday"
     open-pull-requests-limit: 10
     groups:
-      android-and-kotlin:
+      # Keep the compiler and its plugins together; test runtime and SDK-floor
+      # changes independently so they cannot block compatible patches.
+      android-toolchain:
         patterns:
-          - "androidx.*"
           - "com.android.*"
           - "org.jetbrains.kotlin*"
           - "com.google.dagger*"
           - "com.google.devtools.ksp*"
+        exclude-patterns:
+          - "com.android.tools.metalava:*"
+          - "org.jetbrains.kotlinx:*"
+      androidx-patches:
+        patterns:
+          - "androidx.*"
+        exclude-patterns:
+          - "androidx.compose:compose-bom"
+        update-types:
+          - "patch"
     labels:
       - "dependencies"
     commit-message:
