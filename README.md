@@ -6,6 +6,17 @@ An Android application starter with Jetpack Compose and reusable core libraries.
 
 Use Python 3.12+, Android Studio with JDK 21, and an Android SDK matching the checked-in Gradle configuration. The Gradle wrapper owns the build-tool version.
 
+## Quick Start
+
+From the root of a fresh clone, verify and build the sample app before rebranding:
+
+```bash
+./gradlew check
+./gradlew :app:assembleDebug
+```
+
+Run `:app` in Android Studio. To start your own app instead, follow [Initialize](#initialize).
+
 ## Initialize
 
 Clone into your new project directory, then run:
@@ -27,6 +38,15 @@ Use the risk levels and exact commands in [Verification](docs/VERIFICATION.md), 
 ## Run
 
 Run the `:app` configuration on an Android emulator or device. Generate a fresh baseline profile after defining your application's journeys. See [Core modules](docs/CORE_MODULES.md) for theme/locale behavior and library integration.
+
+## What CI checks
+
+[GitHub Actions](.github/workflows/check.yml) runs tooling tests, the initializer smoke check,
+Gradle verification, and core release assembly on PRs and branch pushes. PRs run the quick
+publication check; non-PR runs use the release publication gate.
+
+The initializer smoke includes building a renamed sample.
+Baseline Profile generation runs on the weekly schedule or manually, not on a normal PR or push.
 
 ## Further reading
 
