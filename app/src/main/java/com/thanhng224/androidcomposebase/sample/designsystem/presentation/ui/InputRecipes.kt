@@ -97,7 +97,10 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
                 trailingIcon = {
                     if (searchValue.isNotEmpty()) {
                         IconButton(onClick = { searchValue = "" }) {
-                            Icon(imageVector = Icons.Default.Clear, contentDescription = stringResource(R.string.design_system_clear_search))
+                            Icon(
+                        imageVector = Icons.Default.Clear,
+                        contentDescription = stringResource(R.string.design_system_clear_search),
+                    )
                         }
                     }
                 },
