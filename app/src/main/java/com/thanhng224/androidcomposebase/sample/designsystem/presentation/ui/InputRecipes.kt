@@ -1,9 +1,11 @@
 package com.thanhng224.androidcomposebase.sample.designsystem.presentation.ui
 
+import android.util.Patterns.EMAIL_ADDRESS
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
@@ -19,7 +21,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.thanhng224.androidcomposebase.R
@@ -28,9 +33,15 @@ import com.thanhng224.androidcomposebase.core.ui.theme.Dimens
 
 @Composable
 fun InputRecipesSection(modifier: Modifier = Modifier) {
+    val focusManager = LocalFocusManager.current
+    var attemptedEmail by remember { mutableStateOf(false) }
     var textValue by remember { mutableStateOf("") }
     var passwordValue by remember { mutableStateOf("") }
     var searchValue by remember { mutableStateOf("") }
+
+    val emailMatcher = EMAIL_ADDRESS.matcher(textValue)
+    val hasValidEmail = emailMatcher.matches()
+    val emailError = attemptedEmail && !hasValidEmail
 
     AppCard(modifier = modifier.fillMaxWidth()) {
         Column(
@@ -48,7 +59,20 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
                 onValueChange = { textValue = it },
                 label = { Text(stringResource(R.string.design_system_input_label)) },
                 placeholder = { Text(stringResource(R.string.design_system_input_placeholder)) },
-                supportingText = { Text(stringResource(R.string.design_system_input_supporting)) },
+                supportingText = {
+                    val message =
+                        if (emailError) R.string.design_system_input_email_error else R.string.design_system_input_supporting
+                    Text(stringResource(message))
+                },
+                isError = emailError,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                keyboardActions =
+                    KeyboardActions(
+                        onNext = {
+                            attemptedEmail = true
+                            if (hasValidEmail) focusManager.moveFocus(FocusDirection.Next)
+                        },
+                    ),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -58,7 +82,7 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
                 onValueChange = { passwordValue = it },
                 label = { Text(stringResource(R.string.design_system_input_password)) },
                 visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -67,13 +91,18 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
                 value = searchValue,
                 onValueChange = { searchValue = it },
                 label = { Text(stringResource(R.string.design_system_input_search)) },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 leadingIcon = {
                     Icon(imageVector = Icons.Default.Search, contentDescription = null)
                 },
                 trailingIcon = {
                     if (searchValue.isNotEmpty()) {
                         IconButton(onClick = { searchValue = "" }) {
-                            Icon(imageVector = Icons.Default.Clear, contentDescription = stringResource(R.string.action_cancel))
+                            Icon(
+                                imageVector = Icons.Default.Clear,
+                                contentDescription = stringResource(R.string.design_system_clear_search),
+                            )
                         }
                     }
                 },

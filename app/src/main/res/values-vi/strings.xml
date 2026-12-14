@@ -141,4 +141,9 @@
     <string name="design_system_open_sheet">Mở ngăn kéo</string>
     <string name="design_system_sheet_title">Ngăn kéo đáy modal</string>
     <string name="design_system_sheet_description">Trạng thái hiển thị do caller quản lý, hỗ trợ vuốt, nút quay lại và nhấn vùng ngoài để đóng.</string>
+    <string name="design_system_clear_search">Xóa nội dung tìm kiếm</string>
+    <string name="design_system_item_added">Đã thêm mục mẫu</string>
+    <string name="design_system_retry_recovered">Đã tải lại nội dung mẫu</string>
+    <string name="design_system_reset_example">Khôi phục trạng thái mẫu</string>
+    <string name="design_system_input_email_error">Nhập địa chỉ email hợp lệ</string>
 </resources>

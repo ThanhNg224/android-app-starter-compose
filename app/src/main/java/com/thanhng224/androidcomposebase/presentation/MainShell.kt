@@ -102,7 +102,7 @@ fun MainShell(modifier: Modifier = Modifier) {
                             icon = {
                                 Icon(
                                     imageVector = if (item.selected) item.selectedIcon else item.unselectedIcon,
-                                    contentDescription = item.contentDescription ?: item.label,
+                                    contentDescription = null,
                                 )
                             },
                             label = { Text(item.label) },
