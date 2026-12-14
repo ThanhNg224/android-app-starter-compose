@@ -36,3 +36,21 @@ The existing four combinations (full/app-only × samples/clean) and dry-run chec
 For level 0, run `git diff --check`, resolve changed document links, and probe relevant patterns with `git -c core.excludesFile=/dev/null check-ignore --no-index -v <path>` and `git check-attr text eol -- <path>`. Ignore probes may return no match for intentionally trackable templates.
 
 A successful rename smoke proves the asserted identities and structure only. Build/check mode additionally proves the listed compiler/build tasks, not installation or runtime/device behavior. Local success does not prove remote CI or branch-protection enforcement. Report exact commands, results, and skipped gates with their reason.
+
+## Connected UI regression
+
+The `ui-emulator` job in `check.yml` runs the app and reusable Compose UI
+instrumentation on Android API 34 for pull requests, pushes to main, and manual
+dispatches. It is separate from weekly Baseline Profile collection.
+
+With a running emulator:
+
+```sh
+./gradlew :app:connectedDebugAndroidTest :core:ui:connectedDebugAndroidTest
+```
+
+This covers constrained navigation, large-text theme selection, state-recipe
+recovery and static dark error-text contrast. Capture fixtures are visual
+review aids, not pixel comparison or manual TalkBack coverage. Also verify
+that focus moves as expected in a real TalkBack walkthrough and confirm
+light/dark, EN/VI, compact/expanded layout on representative hardware.
