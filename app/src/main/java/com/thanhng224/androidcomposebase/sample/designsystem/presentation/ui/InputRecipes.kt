@@ -1,5 +1,6 @@
 package com.thanhng224.androidcomposebase.sample.designsystem.presentation.ui
 
+import android.util.Patterns.EMAIL_ADDRESS
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,7 +39,7 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
     var passwordValue by remember { mutableStateOf("") }
     var searchValue by remember { mutableStateOf("") }
 
-    val emailMatcher = android.util.Patterns.EMAIL_ADDRESS.matcher(textValue)
+    val emailMatcher = EMAIL_ADDRESS.matcher(textValue)
     val hasValidEmail = emailMatcher.matches()
     val emailError = attemptedEmail && !hasValidEmail
 
