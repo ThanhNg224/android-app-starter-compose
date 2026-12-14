@@ -78,7 +78,8 @@ class DemoRepositoryImplTest {
                 val refresh = async { repository.refreshWeather() }
                 runCurrent()
                 response.complete(weather(30.0))
-                assertEquals(demoWeather(30.0).copy(updatedAtMillis = dao.current()?.updatedAt), awaitItem())
+                val observation = awaitItem()
+                assertEquals(demoWeather(30.0).copy(updatedAtMillis = dao.current()?.updatedAt), observation)
                 refresh.await()
             }
         }
