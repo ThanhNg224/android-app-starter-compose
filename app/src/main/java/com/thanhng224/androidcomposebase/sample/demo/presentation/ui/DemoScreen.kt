@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -60,6 +61,8 @@ import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoUiSt
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherError
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherState
 import com.thanhng224.androidcomposebase.sample.demo.presentation.viewmodel.DemoViewModel
+import java.text.DateFormat
+import java.util.Date
 
 // The weather states get caller-supplied minimum heights so their centered content has room
 // without making these reusable components screen-sized. heightIn still permits long text to grow.
@@ -98,6 +101,7 @@ private fun DemoContent(
                 text = pending.text,
                 actionLabel = pending.actionLabel,
                 duration = if (pending.actionLabel != null) SnackbarDuration.Indefinite else SnackbarDuration.Short,
+                withDismissAction = pending.actionLabel != null,
             )
         }
 
@@ -167,8 +171,17 @@ private fun DemoContent(
                                         modifier = Modifier.size(Dimens.iconSizeSmall),
                                     )
                                 },
+                                enabled = state.canIncrement,
                                 onClick = { onEvent(DemoUiEvent.IncrementClicked) },
                             )
+                            if (!state.canIncrement) {
+                                Spacer(modifier = Modifier.height(Dimens.spaceSmall))
+                                AppOutlinedButton(
+                                    text = stringResource(R.string.demo_reset_action),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = { onEvent(DemoUiEvent.ResetCounterClicked) },
+                                )
+                            }
                         }
                     }
                 }
@@ -217,13 +230,19 @@ private fun WeatherContent(
     weather: DemoWeatherState.Success,
     onEvent: (DemoUiEvent) -> Unit,
 ) {
+    val locale = LocalConfiguration.current.locales[0]
+    val updatedAt = weather.weather.updatedAtMillis
+    val formattedUpdate =
+        remember(updatedAt, locale) {
+            updatedAt?.let { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale).format(Date(it)) }
+        }
     if (weather.isRefreshing) {
         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         Spacer(modifier = Modifier.height(Dimens.spaceMedium))
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            painter = painterResource(R.drawable.ic_wb_sunny),
+            painter = painterResource(R.drawable.ic_thermostat),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(WeatherIconSize),
@@ -243,6 +262,14 @@ private fun WeatherContent(
         }
     }
 
+    if (formattedUpdate != null) {
+        Spacer(modifier = Modifier.height(Dimens.spaceSmall))
+        Text(
+            text = stringResource(R.string.demo_weather_updated_at, formattedUpdate),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
     Spacer(modifier = Modifier.height(Dimens.spaceLarge))
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -282,6 +309,7 @@ private fun WeatherContent(
                 modifier = Modifier.size(Dimens.iconSizeSmall),
             )
         },
+        enabled = !weather.isRefreshing,
         onClick = { onEvent(DemoUiEvent.RefreshWeatherClicked) },
     )
 }

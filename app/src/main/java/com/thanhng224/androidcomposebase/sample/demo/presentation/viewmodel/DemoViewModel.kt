@@ -67,6 +67,7 @@ class DemoViewModel
         fun onEvent(event: DemoUiEvent) {
             when (event) {
                 DemoUiEvent.IncrementClicked -> incrementCount()
+                DemoUiEvent.ResetCounterClicked -> resetCount()
                 DemoUiEvent.RefreshWeatherClicked -> refreshWeather()
             }
         }
@@ -78,7 +79,7 @@ class DemoViewModel
         fun onMessageAction(id: Long) {
             val action = pendingMessages.value.firstOrNull { it.id == id }?.action
             if (!removeHeadIfMatching(id)) return
-            if (action == DemoMessageAction.ResetCounter) saveCount(0)
+            if (action == DemoMessageAction.ResetCounter) resetCount()
         }
 
         private fun incrementCount() {
@@ -86,7 +87,7 @@ class DemoViewModel
                 countMutex.withLock {
                     val current = repository.observeCount().first()
                     val result = incrementCounter(current)
-                    if (!persist(result.count)) return@withLock
+                    if (result.count == current || !persist(result.count)) return@withLock
                     if (result.capped) {
                         enqueueMessage(
                             text = UiText.StringResource(R.string.demo_max_count_reached),
@@ -98,9 +99,16 @@ class DemoViewModel
             }
         }
 
-        private fun saveCount(count: Int) {
+        private fun resetCount() {
             viewModelScope.launch {
-                countMutex.withLock { persist(count) }
+                countMutex.withLock {
+                    if (repository.observeCount().first() == 0) return@withLock
+                    if (persist(0)) {
+                        pendingMessages.update { messages ->
+                            messages.filterNot { it.action == DemoMessageAction.ResetCounter }
+                        }
+                    }
+                }
             }
         }
 

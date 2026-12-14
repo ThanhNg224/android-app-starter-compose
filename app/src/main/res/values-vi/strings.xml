@@ -84,7 +84,8 @@
     <string name="demo_counter_description">Số đếm được lưu trên thiết bị này.</string>
     <string name="demo_weather_section_title">Ví dụ thời tiết</string>
     <string name="demo_weather_retry">Thử lại</string>
-    <string name="demo_weather_conditions_title">Thời tiết hiện tại</string>
+    <string name="demo_weather_conditions_title">Số liệu thời tiết</string>
+    <string name="demo_weather_updated_at">Cập nhật lúc %1$s</string>
     <string name="demo_weather_conditions_subtitle">Thành phố Hồ Chí Minh</string>
     <string name="demo_weather_temperature_value">%1$.1f°C</string>
     <string name="demo_weather_temperature_label">Nhiệt độ</string>

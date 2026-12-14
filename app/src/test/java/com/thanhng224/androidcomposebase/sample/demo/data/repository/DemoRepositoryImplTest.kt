@@ -73,11 +73,12 @@ class DemoRepositoryImplTest {
 
             repository.observeWeather().test {
                 assertEquals(cached.toDomain(), awaitItem())
+            assertEquals(cached.updatedAt, cached.toDomain().updatedAtMillis)
                 val response = remote.enqueue()
                 val refresh = async { repository.refreshWeather() }
                 runCurrent()
                 response.complete(weather(30.0))
-                assertEquals(demoWeather(30.0), awaitItem())
+                assertEquals(demoWeather(30.0).copy(updatedAtMillis = dao.current()?.updatedAt), awaitItem())
                 refresh.await()
             }
         }
