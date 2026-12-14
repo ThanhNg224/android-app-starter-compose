@@ -54,6 +54,5 @@ class StatusExampleInteractionTest {
         composeRule.onNodeWithText(string(id)).assertIsDisplayed()
     }
 
-    private fun string(id: Int): String =
-        ApplicationProvider.getApplicationContext<Context>().getString(id)
+    private fun string(id: Int): String = ApplicationProvider.getApplicationContext<Context>().getString(id)
 }
