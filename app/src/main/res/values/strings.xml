@@ -141,4 +141,9 @@
     <string name="design_system_open_sheet">Open modal sheet</string>
     <string name="design_system_sheet_title">Modal Bottom Sheet</string>
     <string name="design_system_sheet_description">Caller-owned visibility with swipe, back, and scrim dismissal.</string>
+    <string name="design_system_clear_search">Clear search text</string>
+    <string name="design_system_item_added">Sample item added</string>
+    <string name="design_system_retry_recovered">Sample content reloaded</string>
+    <string name="design_system_reset_example">Reset sample state</string>
+    <string name="design_system_input_email_error">Enter a valid email address</string>
 </resources>

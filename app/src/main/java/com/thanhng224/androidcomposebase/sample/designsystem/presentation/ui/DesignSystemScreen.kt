@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -101,7 +103,7 @@ private fun DesignSystemContent(
         topBar = {
             AppCenterTopBar(title = stringResource(R.string.design_system_title))
         },
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().imePadding(),
     ) { innerPadding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(innerPadding),
@@ -271,38 +273,11 @@ private fun DesignSystemContent(
                 }
 
                 item {
-                    AppCard(modifier = Modifier.fillMaxWidth()) {
-                        AppEmptyState(
-                            title = stringResource(R.string.design_system_states_empty_title),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = EmptyStateCardMinHeight),
-                            message = stringResource(R.string.design_system_states_empty_message),
-                            action = {
-                                AppOutlinedButton(
-                                    text = stringResource(R.string.design_system_states_empty_action),
-                                    modifier = Modifier.fillMaxWidth(),
-                                    onClick = {},
-                                )
-                            },
-                        )
-                    }
+                    StatusExampleCard(initialError = false)
                 }
 
                 item {
-                    AppCard(modifier = Modifier.fillMaxWidth()) {
-                        AppErrorState(
-                            title = stringResource(R.string.design_system_states_error_title),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = ErrorStateCardMinHeight),
-                            message = stringResource(R.string.design_system_states_error_message),
-                            onRetry = {},
-                            action = {
-                                AppPrimaryButton(
-                                    text = stringResource(com.thanhng224.androidcomposebase.core.ui.R.string.core_ui_retry),
-                                    modifier = Modifier.fillMaxWidth(),
-                                    onClick = {},
-                                )
-                            },
-                        )
-                    }
+                    StatusExampleCard(initialError = true)
                 }
 
                 item {
@@ -502,5 +477,53 @@ private fun ColorChip(
             text = name,
             style = MaterialTheme.typography.labelSmall,
         )
+    }
+}
+
+@Composable
+internal fun StatusExampleCard(initialError: Boolean) {
+    var completed by rememberSaveable { mutableStateOf(false) }
+    AppCard(modifier = Modifier.fillMaxWidth()) {
+        when {
+            completed -> {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(Dimens.spaceMedium),
+                    verticalArrangement = Arrangement.spacedBy(Dimens.spaceSmall),
+                ) {
+                    val message =
+                        if (initialError) R.string.design_system_retry_recovered else R.string.design_system_item_added
+                    Text(
+                        text = stringResource(message),
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                    AppOutlinedButton(
+                        text = stringResource(R.string.design_system_reset_example),
+                        onClick = { completed = false },
+                    )
+                }
+            }
+
+            initialError ->
+                AppErrorState(
+                    title = stringResource(R.string.design_system_states_error_title),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = ErrorStateCardMinHeight),
+                    message = stringResource(R.string.design_system_states_error_message),
+                    onRetry = { completed = true },
+                )
+
+            else ->
+                AppEmptyState(
+                    title = stringResource(R.string.design_system_states_empty_title),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = EmptyStateCardMinHeight),
+                    message = stringResource(R.string.design_system_states_empty_message),
+                    action = {
+                        AppOutlinedButton(
+                            text = stringResource(R.string.design_system_states_empty_action),
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { completed = true },
+                        )
+                    },
+                )
+        }
     }
 }

@@ -39,6 +39,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -55,6 +57,7 @@ import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -64,6 +67,7 @@ import com.thanhng224.androidcomposebase.core.localization.AppLanguage
 import com.thanhng224.androidcomposebase.core.theme.AppTheme
 import com.thanhng224.androidcomposebase.core.ui.components.AppCard
 import com.thanhng224.androidcomposebase.core.ui.components.AppCenterTopBar
+import com.thanhng224.androidcomposebase.core.ui.components.AppRadioRow
 import com.thanhng224.androidcomposebase.core.ui.feedback.AppSnackbarEffect
 import com.thanhng224.androidcomposebase.core.ui.feedback.AppSnackbarMessage
 import com.thanhng224.androidcomposebase.core.ui.theme.AndroidComposeBaseTheme
@@ -248,10 +252,25 @@ private val ThemeOptionOrder: List<Pair<AppTheme, Int>> =
     )
 
 @Composable
-private fun ThemeOptions(
+internal fun ThemeOptions(
     selectedTheme: AppTheme,
     onThemeSelected: (AppTheme) -> Unit,
 ) {
+    val useVerticalOptions =
+        LocalDensity.current.fontScale >= 1.5f || LocalWindowInfo.current.containerDpSize.width < 360.dp
+    if (useVerticalOptions) {
+        Column(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+            ThemeOptionOrder.forEach { (theme, labelRes) ->
+                AppRadioRow(
+                    title = stringResource(labelRes),
+                    selected = selectedTheme == theme,
+                    onClick = { onThemeSelected(theme) },
+                )
+            }
+        }
+        return
+    }
+
     // IntrinsicSize.Min + fillMaxHeight() keep every segment as tall as the tallest one when a
     // label wraps.
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
