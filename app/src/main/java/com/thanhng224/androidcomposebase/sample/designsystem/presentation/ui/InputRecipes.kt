@@ -38,7 +38,8 @@ fun InputRecipesSection(modifier: Modifier = Modifier) {
     var passwordValue by remember { mutableStateOf("") }
     var searchValue by remember { mutableStateOf("") }
 
-    val hasValidEmail = android.util.Patterns.EMAIL_ADDRESS.matcher(textValue).matches()
+    val emailMatcher = android.util.Patterns.EMAIL_ADDRESS.matcher(textValue)
+    val hasValidEmail = emailMatcher.matches()
     val emailError = attemptedEmail && !hasValidEmail
 
     AppCard(modifier = modifier.fillMaxWidth()) {
