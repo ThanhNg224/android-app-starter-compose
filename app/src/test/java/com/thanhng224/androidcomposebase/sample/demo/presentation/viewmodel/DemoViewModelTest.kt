@@ -10,6 +10,7 @@ import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoMess
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoUiEvent
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherError
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherState
+import com.thanhng224.androidcomposebase.sample.demo.presentation.state.PendingDemoMessage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +24,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -233,26 +233,45 @@ class DemoViewModelTest {
     }
 
     @Test
-    fun `stale message acknowledgement does not remove a later message`() {
+    fun `repeated increments at the cap create one reset action which clears after use`() {
         runTest {
-            val viewModel = createViewModel(FakeDemoRepository())
+            val repository = FakeDemoRepository()
+            val viewModel = createViewModel(repository)
             collectState(viewModel)
             runCurrent()
-            repeat(11) { viewModel.onEvent(DemoUiEvent.IncrementClicked) }
-            val firstId =
-                viewModel.state.value.pendingMessages
-                    .first()
-                    .id
-            viewModel.onMessageHandled(firstId)
-            viewModel.onMessageHandled(firstId)
 
-            assertEquals(1, viewModel.state.value.pendingMessages.size)
-            assertNotEquals(
-                firstId,
-                viewModel.state.value.pendingMessages
-                    .single()
-                    .id,
-            )
+            repeat(11) { viewModel.onEvent(DemoUiEvent.IncrementClicked) }
+            runCurrent()
+            val resetId = resetMessageId(viewModel)
+            assertEquals((1..10).toList(), repository.savedCounts)
+            assertEquals(false, viewModel.state.value.canIncrement)
+
+            viewModel.onMessageAction(resetId)
+            viewModel.onMessageHandled(resetId)
+            runCurrent()
+
+            assertEquals(0, viewModel.state.value.count)
+            assertEquals(emptyList<PendingDemoMessage>(), viewModel.state.value.pendingMessages)
+        }
+    }
+
+    @Test
+    fun `inline reset is available after the snackbar is dismissed`() {
+        runTest {
+            val repository = FakeDemoRepository(initialCount = 9)
+            val viewModel = createViewModel(repository)
+            collectState(viewModel)
+            runCurrent()
+
+            viewModel.onEvent(DemoUiEvent.IncrementClicked)
+            runCurrent()
+            viewModel.onMessageHandled(resetMessageId(viewModel))
+            viewModel.onEvent(DemoUiEvent.ResetCounterClicked)
+            runCurrent()
+
+            assertEquals(0, viewModel.state.value.count)
+            assertEquals(listOf(10, 0), repository.savedCounts)
+            assertTrue(viewModel.state.value.canIncrement)
         }
     }
 
@@ -366,6 +385,11 @@ class DemoViewModelTest {
             assertEquals(false, (viewModel.state.value.weather as DemoWeatherState.Success).isRefreshing)
         }
     }
+
+    private fun resetMessageId(viewModel: DemoViewModel): Long =
+        viewModel.state.value.pendingMessages
+            .single()
+            .id
 
     private companion object {
         val DEMO_WEATHER =

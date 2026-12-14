@@ -5,4 +5,5 @@ data class DemoWeather(
     val apparentTemperatureCelsius: Double,
     val weatherCode: Int,
     val windSpeedKph: Double,
+    val updatedAtMillis: Long? = null,
 )

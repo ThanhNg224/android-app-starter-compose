@@ -84,7 +84,8 @@
     <string name="demo_counter_description">Your count is saved on this device.</string>
     <string name="demo_weather_section_title">Weather example</string>
     <string name="demo_weather_retry">Retry</string>
-    <string name="demo_weather_conditions_title">Current conditions</string>
+    <string name="demo_weather_conditions_title">Weather readings</string>
+    <string name="demo_weather_updated_at">Updated %1$s</string>
     <string name="demo_weather_conditions_subtitle">Ho Chi Minh City</string>
     <string name="demo_weather_temperature_value">%1$.1f°C</string>
     <string name="demo_weather_temperature_label">Temperature</string>

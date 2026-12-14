@@ -19,6 +19,7 @@ public data class WeatherEntity(
             apparentTemperatureCelsius = apparentTemperatureCelsius,
             weatherCode = weatherCode,
             windSpeedKph = windSpeedKph,
+            updatedAtMillis = updatedAt,
         )
 
     public companion object {
