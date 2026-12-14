@@ -10,6 +10,7 @@ import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoMess
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoUiEvent
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherError
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoWeatherState
+import com.thanhng224.androidcomposebase.sample.demo.presentation.state.PendingDemoMessage
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -241,7 +242,7 @@ class DemoViewModelTest {
 
             repeat(11) { viewModel.onEvent(DemoUiEvent.IncrementClicked) }
             runCurrent()
-            val resetId = viewModel.state.value.pendingMessages.single().id
+            val resetId = resetMessageId(viewModel)
             assertEquals((1..10).toList(), repository.savedCounts)
             assertEquals(false, viewModel.state.value.canIncrement)
 
@@ -250,7 +251,7 @@ class DemoViewModelTest {
             runCurrent()
 
             assertEquals(0, viewModel.state.value.count)
-            assertTrue(viewModel.state.value.pendingMessages.isEmpty())
+            assertEquals(emptyList<PendingDemoMessage>(), viewModel.state.value.pendingMessages)
         }
     }
 
@@ -264,7 +265,7 @@ class DemoViewModelTest {
 
             viewModel.onEvent(DemoUiEvent.IncrementClicked)
             runCurrent()
-            viewModel.onMessageHandled(viewModel.state.value.pendingMessages.single().id)
+            viewModel.onMessageHandled(resetMessageId(viewModel))
             viewModel.onEvent(DemoUiEvent.ResetCounterClicked)
             runCurrent()
 
@@ -384,6 +385,11 @@ class DemoViewModelTest {
             assertEquals(false, (viewModel.state.value.weather as DemoWeatherState.Success).isRefreshing)
         }
     }
+
+    private fun resetMessageId(viewModel: DemoViewModel): Long =
+        viewModel.state.value.pendingMessages
+            .single()
+            .id
 
     private companion object {
         val DEMO_WEATHER =
