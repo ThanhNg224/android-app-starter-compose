@@ -51,7 +51,7 @@ internal object CriticalJourney {
         device.clickOrFail(tabSelector("Demo"), "the Demo tab")
         check(
             device.wait(
-                Until.hasObject(textSelector("Current conditions", "Thời tiết hiện tại")),
+                Until.hasObject(textSelector("Weather readings", "Số liệu thời tiết")),
                 WAIT_TIMEOUT_MS,
             ),
         ) {
