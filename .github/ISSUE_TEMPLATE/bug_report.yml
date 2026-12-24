@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a reproducible problem in the starter or its tooling.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues and pull requests first. For security vulnerabilities, see the Security tab instead. Remove credentials, personal data and device identifiers from attachments and logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include commands or a minimal example. For UI issues, describe the screen and interactions.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit SHA or version, and whether this is an initialized clone.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, JDK, Android Studio/SDK, device or emulator, API level, locale/font scale where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Optional. Add only evidence needed to reproduce the issue.
