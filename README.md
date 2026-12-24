@@ -70,7 +70,7 @@ For the exact local checks and proof boundaries, see [Verification](docs/VERIFIC
 
 Want to make the upstream starter better? Check the [open issues](https://github.com/ThanhNg224/android-app-starter-compose/issues), or start with a [good first issue](https://github.com/ThanhNg224/android-app-starter-compose/contribute). Bug reports, focused code changes, reproducible tests and documentation improvements are welcome. Before starting a new capability or a large refactor, describe the use case on an issue so we can agree on the scope.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR. The goal is a starter people can actually build and extend, not a collection of unrelated features.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a PR. Human, AI-assisted and automated contributions are welcome under the same [review standards](CONTRIBUTING.md#how-maintainers-review). Bring a focused change, reproducible evidence and honest test results. The goal is a starter people can actually build and extend, not a collection of unrelated features.
 
 ## Further reading
 
