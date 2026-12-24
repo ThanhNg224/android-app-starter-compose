@@ -45,6 +45,24 @@ Before requesting review, run the appropriate checks and state the exact results
 
 Keep the changes reviewable and use a concise title. In the description, link the issue, explain what changed and why, note any API or compatibility impact, and list your checks. Include screenshots or video for visual changes when available (without personal data). See the [Git workflow](docs/GIT_FLOW.md) for existing commit conventions.
 
-AI-assisted contributions are welcome under the same standards as other contributions. Understand, review and test the code you submit, and be prepared to explain it. Repeated low-value PRs, mass claim comments and unverified test claims are not useful to the project. Follow the [code of conduct](CODE_OF_CONDUCT.md) and treat other contributors respectfully.
+## AI-assisted and automated contributions
 
-Maintainers review scope, correctness and checks before merging. A passing check alone does not guarantee acceptance. Respond to feedback on the existing PR rather than opening duplicates. Contributions are submitted under the repository's [MIT License](LICENSE).
+Human, AI-assisted and bot contributions are welcome. The same quality bar applies to everyone: we review the change, its evidence and its impact, not the tool used to produce it.
+
+- If automation materially generated the change or submitted the PR, briefly describe its role in the PR. For autonomous accounts, identify a responsible maintainer or operator who can answer feedback and confirm the right to contribute. No prompt transcripts or private information are needed.
+- Verify the proposed change against the current upstream source. Be able to explain the root cause or use case, why the chosen fix is appropriate, and what was actually checked.
+- Prefer one well-scoped PR per issue. Avoid bulk claims, duplicate submissions, fabricated reports, unnecessary dependencies and broad mechanical rewrites. Do not post repetitive automated replies.
+- Never present generated screenshots, benchmark estimates, invented logs or unrun tests as observed results. Clearly label mocks, fixtures and limitations. Contributors are responsible for licensing, attribution and the content they submit.
+- Follow the [code of conduct](CODE_OF_CONDUCT.md). Automation is not an exception to project policies or GitHub's access controls.
+
+## How maintainers review
+
+A green CI run is necessary where checks apply, but does not establish correctness by itself. Reviewers assess each change on the current PR revision:
+
+1. **Purpose and scope:** the issue links to a real starter use case, acceptance criteria are testable, and changes are focused. No unrelated cleanup, competing work or speculative features.
+2. **Correctness and maintainability:** inspect the diff and surrounding code, regressions, failure/recovery paths and architecture boundaries. API or dependency changes need a clear rationale, compatibility evidence and applicable gates.
+3. **Evidence:** require proportionate tests and reproducible commands/results, plus concrete source references for documentation. Behavioral fixes should include targeted regression coverage where feasible. For UI, verify relevant accessibility, state, locale, font scale and layout scenarios; distinguish local/emulator checks from physical-device checks.
+4. **Security and CI:** review workflow/dependency changes before approving a fork's execution; keep credentials and privileged workflows isolated from untrusted PR code. Check the latest head and applicable CI jobs, not an older green run. Never weaken checks or bypass review to admit a contribution.
+5. **Decision:** approve only when the current scope and evidence meet the criteria; request specific changes when they do not. Re-review changed lines and check fresh relevant evidence after revisions. Close duplicate, out-of-scope or repeatedly unsupported PRs with a short reason.
+
+The maintainer makes the final merge decision. Respond to feedback on the existing PR rather than opening duplicates. Contributions are submitted under the repository's [MIT License](LICENSE).
