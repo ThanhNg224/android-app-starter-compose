@@ -4,7 +4,7 @@
 
 A Kotlin and Jetpack Compose starter for building Android apps without starting from an empty project. It combines a sample application, reusable Android foundations and a Material 3 design system with build and test conventions you can carry into your own app.
 
-[Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [Contribute](CONTRIBUTING.md) · [Upstream issues](https://github.com/ThanhNg224/android-app-starter-compose/issues)
+[Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [WorkManager recipe](docs/WORK_MANAGER.md) · [Contribute](CONTRIBUTING.md) · [Upstream issues](https://github.com/ThanhNg224/android-app-starter-compose/issues)
 
 ## What's included
 
