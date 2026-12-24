@@ -1,0 +1,33 @@
+name: Improvement proposal
+description: Suggest a feature, test, documentation or developer-experience improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues and pull requests first. Please discuss larger or cross-module changes before implementing them.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Explain the use case and who benefits from the change.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Outline the smallest useful scope and relevant files or modules if known.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How can we verify it?
+      description: Describe expected behavior, examples or tests.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or trade-offs
+      description: Optional. Include existing approaches that were considered.
