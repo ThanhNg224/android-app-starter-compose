@@ -9,7 +9,7 @@ body:
     id: problem
     attributes:
       label: What problem does this solve?
-      description: Explain the use case and who benefits from the change.
+      description: Explain the real starter use case, who benefits, and the limitation in the current implementation. Link relevant source if known.
     validations:
       required: true
   - type: textarea
@@ -23,7 +23,7 @@ body:
     id: acceptance
     attributes:
       label: How can we verify it?
-      description: Describe expected behavior, examples or tests.
+      description: List concrete acceptance criteria, including expected behavior and relevant tests or documentation evidence. Consider edge cases and compatibility where applicable.
     validations:
       required: true
   - type: textarea
