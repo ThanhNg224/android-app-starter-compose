@@ -14,8 +14,9 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.thanhng224.androidcomposebase.work.HeartbeatWorker
+import java.util.UUID
 
-fun enqueueHeartbeat(context: Context) {
+fun enqueueHeartbeat(context: Context): UUID {
     val constraints = Constraints.Builder()
         .setRequiredNetworkType(NetworkType.CONNECTED)
         .build()
@@ -28,6 +29,7 @@ fun enqueueHeartbeat(context: Context) {
         ExistingWorkPolicy.REPLACE,
         request,
     )
+    return request.id
 }
 ```
 
@@ -37,13 +39,13 @@ The worker can also use input data when the operation needs a small serializable
 
 ## Observe status and cancel work
 
-Collect the status flow from a lifecycle-aware coroutine, such as a ViewModel or a screen's repeat-on-lifecycle block.
+Keep the ID returned by the user action that enqueues the work (`val id = enqueueHeartbeat(context)`). Collect status for that ID from a lifecycle-aware coroutine so restarting collection does not enqueue another request.
 
 ```kotlin
 val workManager = WorkManager.getInstance(context)
 
-workManager.getWorkInfosForUniqueWorkFlow("heartbeat").collect { workInfos ->
-    val state = workInfos.firstOrNull()?.state
+workManager.getWorkInfoByIdFlow(id).collect { workInfo ->
+    val state = workInfo?.state
     // Render ENQUEUED, RUNNING, SUCCEEDED, FAILED or CANCELLED as appropriate.
 }
 ```
