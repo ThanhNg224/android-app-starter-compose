@@ -16,6 +16,8 @@ A Kotlin and Jetpack Compose starter for building Android apps without starting 
 
 This is source-first. The current source version is `0.1.0`; it is not a published release or artifact. See the [changelog](CHANGELOG.md).
 
+If this starter saves you time, consider giving it a star to help others discover it.
+
 ## Prerequisites
 
 - Android Studio and JDK 21
