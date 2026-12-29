@@ -2,7 +2,7 @@
 """Exercise initializer modes on clean copies produced by `git archive`.
 
 All four combinations are checked for package, route, resource, dependency, and
-profile residue. A representative clean clone can also be built with `--build full-clean`
+profile residue. A representative clean clone can also build the app and Android test APKs with `--build full-clean`
 or `--build app-only-clean`.
 """
 
@@ -92,6 +92,8 @@ def check_clone(clone: Path, scope: str, clean: bool, build: bool) -> None:
         assert (app_dir / "feature/onboarding/presentation/ui/OnboardingScreen.kt").is_file()
         assert (app_dir / "feature/settings/presentation/ui/SettingsScreen.kt").is_file()
         assert not (clone / "app/src/test/java" / Path(*app_package.split(".")) / "sample").exists()
+        assert not (clone / "app/src/androidTest/java" / Path(*app_package.split(".")) / "sample").exists()
+        assert (clone / "app/src/androidTest/java" / Path(*app_package.split(".")) / "ExampleInstrumentedTest.kt").is_file()
         assert "MainShell()" in app_root
         assert "AppFloatingNavBar" in main_shell
         assert "HomeRoute" in main_shell and "homeEntry()" in main_shell and "settingsEntry()" in main_shell
@@ -116,6 +118,9 @@ def check_clone(clone: Path, scope: str, clean: bool, build: bool) -> None:
         assert all(path.is_dir() for path in sample_dirs)
         assert (app_dir / "di/MetadataLoggingInterceptor.kt").is_file()
         assert (app_dir / "sample/SampleNavigation.kt").is_file()
+        test_dir = clone / "app/src/androidTest/java" / Path(*app_package.split(".")) / "sample"
+        assert (test_dir / "designsystem/FoundationScreenshotCaptureTest.kt").is_file()
+        assert (test_dir / "ManifestOwnershipTest.kt").is_file()
         assert "sampleEntries()" in main_shell and "addAll(sampleTopLevelDestinations)" in main_shell
 
     profile_dir = clone / "baselineprofile/src/main/java" / Path(*app_package.split(".")) / "baselineprofile"
@@ -135,11 +140,12 @@ def check_clone(clone: Path, scope: str, clean: bool, build: bool) -> None:
 
     if build:
         subprocess.run(
-            [str(clone / "gradlew"), "-p", str(clone), ":app:assembleDebug", "--no-daemon", "--console=plain"],
+            [str(clone / "gradlew"), "-p", str(clone), ":app:assembleDebug", ":app:assembleDebugAndroidTest", "--no-daemon", "--console=plain"],
             cwd=clone,
             check=True,
         )
         assert (clone / "app/build/outputs/apk/debug/app-debug.apk").is_file()
+        assert (clone / "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk").is_file()
     print(f"PASS archive clone: scope={scope}, clean_samples={clean}")
 
 
