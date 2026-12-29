@@ -1,4 +1,4 @@
-package com.thanhng224.androidcomposebase
+package com.thanhng224.androidcomposebase.sample
 
 import android.content.pm.PackageManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
