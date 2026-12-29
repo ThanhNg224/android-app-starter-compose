@@ -2,9 +2,17 @@
 
 [![Upstream CI](https://github.com/ThanhNg224/android-app-starter-compose/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ThanhNg224/android-app-starter-compose/actions/workflows/check.yml) [MIT License](LICENSE)
 
-A Kotlin and Jetpack Compose starter for building Android apps without starting from an empty project. It combines a sample application, reusable Android foundations and a Material 3 design system with build and test conventions you can carry into your own app.
+**Start with a working Android app, not an empty activity.** Navigation 3, Hilt, offline data, reusable Material 3 components and tested build conventions are ready to explore. Keep the sample features to learn from them or initialize a clean project with your own package and app name.
 
 [Quick Start](#quick-start) · [Architecture](docs/ARCHITECTURE.md) · [WorkManager recipe](docs/WORK_MANAGER.md) · [Contribute](CONTRIBUTING.md) · [Upstream issues](https://github.com/ThanhNg224/android-app-starter-compose/issues)
+
+<p align="center">
+  <img src="docs/media/ui-kit-light.png" alt="Light UI Kit with Material 3 color roles, buttons and selection rows" width="220">
+  <img src="docs/media/ui-kit-dark.png" alt="Dark UI Kit with the same controls and selected design tab" width="220">
+  <img src="docs/media/navigation-rail-simulated.png" alt="Home screen with a vertical navigation rail in a simulated expanded window" width="220">
+</p>
+
+Captured from the Android 14 emulator using existing debug UI fixtures. The rail screenshot uses a simulated expanded window; it is not a physical tablet capture. [18-second visual tour (still-image GIF)](docs/media/ui-tour.gif) · [Capture details](docs/media/README.md)
 
 ## What's included
 
@@ -31,25 +39,24 @@ Use the checked-in Gradle wrapper; it owns the Gradle version. The Android confi
 Try the upstream sample before rebranding:
 
 ```bash
-git clone https://github.com/ThanhNg224/android-app-starter-compose.git
+git clone --depth 1 https://github.com/ThanhNg224/android-app-starter-compose.git
 cd android-app-starter-compose
-./gradlew check
 ./gradlew :app:assembleDebug
 ```
 
 Open the project in Android Studio, select `:app`, and run it on an emulator or device. On Windows, use `gradlew.bat` instead of `./gradlew`.
 
-Explore onboarding, settings, the weather/counter demo, and the UI Kit. A live weather refresh needs network access; previously cached weather stays available offline.
+Explore onboarding, settings, the weather/counter demo, and the UI Kit. No Firebase account is required for the sample. A live weather refresh needs network access; previously cached weather stays available offline. Run `./gradlew check` for the local verification gate.
 
 ## Initialize
 
-To use the code for your own app, clone into your new project directory, then run:
+To start a separate project, choose GitHub's **Use this template** button when available and clone the new repository. Alternatively, clone the source into a new directory and point `origin` at your own new repository before pushing. Use a clean checkout, then run:
 
 ```bash
 python3 scripts/init_project.py --project-name AcmeShop --app-name "Acme Shop" --package com.acme.shop --scope full --clean-samples
 ```
 
-Add `--dry-run` to preview first. Omit `--clean-samples` to retain demos, or use `--scope app-only` to preserve the library namespace. The initializer checks the recognized source layout and runs its build gate unless `--skip-build-check` is explicit. See `--help` and [Git workflow](docs/GIT_FLOW.md) for the derived-project workflow.
+Add `--dry-run` to preview first. Omit `--clean-samples` to retain demos, or use `--scope app-only` to preserve the library namespace. The initializer checks the recognized source layout and runs its build gate unless `--skip-build-check` is explicit. See `--help` for options. In a Git checkout the initializer switches to a local `develop` branch and points Dependabot at it; review `git status` and `git diff`, commit the initialized files, and confirm `origin` is your own new repository before pushing. Review [Git workflow](docs/GIT_FLOW.md) and adapt CI branch triggers to your chosen branch model.
 
 Open the initialized directory in Android Studio with JDK 21 and sync Gradle. Add features using [the feature guide](docs/FEATURE_TEMPLATE.md); generate a fresh Baseline Profile after defining your application's journeys.
 
