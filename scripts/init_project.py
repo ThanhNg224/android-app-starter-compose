@@ -477,7 +477,8 @@ def clean_samples(root: Path, app_package: str, dry_run: bool) -> int:
     package_dir = target_dir if target_dir.exists() else root / "app/src/main/java" / Path(*SOURCE_APP_PACKAGE.split("."))
     logger_package = app_package if target_dir.exists() else SOURCE_APP_PACKAGE
     changed += _remove_tree(root, package_dir / "sample", dry_run)
-    changed += _remove_tree(root, root / "app/src/test/java" / Path(*app_package.split(".")) / "sample", dry_run)
+    for source_set in ("test", "androidTest"):
+        changed += _remove_tree(root, root / f"app/src/{source_set}/java" / Path(*logger_package.split(".")) / "sample", dry_run)
     changed += _remove_tree(root, package_dir / "di/AppNetworkModule.kt", dry_run)
     changed += _remove_metadata_logger(root, logger_package, dry_run)
     changed += _remove_tree(root, root / "app/src/main/res/drawable/ic_nav_demo_filled.xml", dry_run)
@@ -599,6 +600,7 @@ def _verify(root: Path, app_package: str, core_package: str, scope: str, clean: 
             package_dir / "sample", package_dir / "di/AppNetworkModule.kt",
             package_dir / "di/MetadataLoggingInterceptor.kt",
             root / "app/src/test/java" / Path(*app_package.split(".")) / "sample",
+            root / "app/src/androidTest/java" / Path(*app_package.split(".")) / "sample",
             root / "app/src/release/generated/baselineProfiles/baseline-prof.txt",
         )
         leftovers = [path.relative_to(root) for path in markers if path.exists()]

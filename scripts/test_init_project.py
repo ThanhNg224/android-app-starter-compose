@@ -72,9 +72,12 @@ fun MainShell() {{
             sample_file = app_dir / f"sample/{sample}/Sample.kt"
             sample_file.parent.mkdir(parents=True)
             sample_file.write_text("sample\n", encoding="utf-8")
-            sample_test = root / "app/src/test/java" / Path(*SOURCE_APP_PACKAGE.split(".")) / f"sample/{sample}/SampleTest.kt"
-            sample_test.parent.mkdir(parents=True)
-            sample_test.write_text("sample test\n", encoding="utf-8")
+            for source_set in ("test", "androidTest"):
+                sample_test = root / f"app/src/{source_set}/java" / Path(*SOURCE_APP_PACKAGE.split(".")) / f"sample/{sample}/SampleTest.kt"
+                sample_test.parent.mkdir(parents=True)
+                sample_test.write_text("sample test\n", encoding="utf-8")
+        unrelated_test = root / "app/src/androidTest/java" / Path(*SOURCE_APP_PACKAGE.split(".")) / "SettingsTest.kt"
+        unrelated_test.write_text("settings test\n", encoding="utf-8")
         di = app_dir / "di/AppNetworkModule.kt"
         di.parent.mkdir(parents=True)
         di.write_text("network sample\n", encoding="utf-8")
@@ -216,6 +219,8 @@ kover {{
                 self.assertFalse(root.joinpath("app/src/main/java/com/acme/shop/di/MetadataLoggingInterceptor.kt").exists())
                 self.assertFalse(root.joinpath("app/src/main/java/com/acme/shop/sample").exists())
                 self.assertFalse(root.joinpath("app/src/test/java/com/acme/shop/sample").exists())
+                self.assertFalse(root.joinpath("app/src/androidTest/java/com/acme/shop/sample").exists())
+                self.assertTrue(root.joinpath("app/src/androidTest/java/com/acme/shop/SettingsTest.kt").is_file())
                 self.assertNotIn("sample", root.joinpath("app/src/main/java/com/acme/shop/presentation/MainShell.kt").read_text(encoding="utf-8"))
                 for relative in ("app/src/main/res/values/strings.xml", "app/src/main/res/values-vi/strings.xml"):
                     names = {node.attrib.get("name") for node in ET.parse(root / relative).getroot()}
@@ -254,6 +259,8 @@ kover {{
                 app_dir = root / "app/src/main/java/com/acme/sample/shop"
                 self.assertFalse((app_dir / "sample").exists())
                 self.assertFalse(root.joinpath("app/src/test/java/com/acme/sample/shop/sample").exists())
+                self.assertFalse(root.joinpath("app/src/androidTest/java/com/acme/sample/shop/sample").exists())
+                self.assertTrue(root.joinpath("app/src/androidTest/java/com/acme/sample/shop/SettingsTest.kt").is_file())
                 main_shell = (app_dir / "presentation/MainShell.kt").read_text(encoding="utf-8")
                 self.assertIn("package com.acme.sample.shop.presentation\n", main_shell)
                 self.assertIn("import com.acme.sample.shop.appshell.home.homeEntry\n", main_shell)
