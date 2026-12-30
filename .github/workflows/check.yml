@@ -100,7 +100,17 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: ./gradlew :app:connectedDebugAndroidTest :core:ui:connectedDebugAndroidTest --stacktrace
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest :core:ui:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.revision="$GITHUB_SHA" --stacktrace
+            if adb shell test -d /sdcard/Android/data/com.thanhng224.androidcomposebase/files/foundation-captures; then adb pull /sdcard/Android/data/com.thanhng224.androidcomposebase/files/foundation-captures ./foundation-captures; fi
+
+      - name: Upload synthetic gallery captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: foundation-captures
+          path: foundation-captures/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload UI test reports
         if: always()

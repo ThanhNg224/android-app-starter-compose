@@ -80,4 +80,4 @@ Keep single-screen features flat. If multiple screens share one capability, grou
 4. Add behavior tests for business rules, state transitions, error cases, and asynchronous ordering. Do not add tests that only restate static Compose layout.
 5. Run the affected tests, formatting/lint, and `./gradlew check` when appropriate.
 
-Screens should use the padding supplied by their `Scaffold`, handle safe drawing insets where content draws edge-to-edge, and remain usable with system font scaling. Avoid fixed bottom padding to account for app navigation; `MainShell` reserves space for its floating navigation bar while showing a tab root.
+Screens should use the padding supplied by their `Scaffold`, handle safe drawing insets where content draws edge-to-edge, and remain usable with system font scaling. For tab roots, use `appContentWindowInsets()` with Scaffold; see [floating navigation guidance](DESIGN_SYSTEM.md) for applying the measured inset to scroll content instead of clipping the viewport. Avoid fixed navigation-bar padding.

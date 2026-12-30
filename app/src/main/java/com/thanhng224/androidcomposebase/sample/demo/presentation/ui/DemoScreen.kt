@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -55,6 +56,8 @@ import com.thanhng224.androidcomposebase.core.ui.feedback.AppSnackbarEffect
 import com.thanhng224.androidcomposebase.core.ui.feedback.AppSnackbarMessage
 import com.thanhng224.androidcomposebase.core.ui.theme.AndroidComposeBaseTheme
 import com.thanhng224.androidcomposebase.core.ui.theme.Dimens
+import com.thanhng224.androidcomposebase.presentation.appContentWindowInsets
+import com.thanhng224.androidcomposebase.presentation.withoutBottom
 import com.thanhng224.androidcomposebase.sample.demo.domain.model.DemoWeather
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoUiEvent
 import com.thanhng224.androidcomposebase.sample.demo.presentation.state.DemoUiState
@@ -114,12 +117,13 @@ private fun DemoContent(
     )
 
     Scaffold(
+        contentWindowInsets = appContentWindowInsets(),
         topBar = { AppCenterTopBar(title = stringResource(R.string.demo_title)) },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         modifier = modifier.fillMaxSize(),
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding.withoutBottom()).consumeWindowInsets(innerPadding),
             contentAlignment = Alignment.TopCenter,
         ) {
             LazyColumn(
@@ -129,7 +133,7 @@ private fun DemoContent(
                         start = Dimens.spaceLarge,
                         end = Dimens.spaceLarge,
                         top = Dimens.spaceMedium,
-                        bottom = Dimens.spaceLarge,
+                        bottom = innerPadding.calculateBottomPadding() + Dimens.spaceLarge,
                     ),
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceMedium),
             ) {

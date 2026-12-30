@@ -122,7 +122,7 @@ fun MainShell(modifier: Modifier = Modifier) {
         }
     } else {
         FloatingNavigationLayout(
-            modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+            modifier = modifier.fillMaxSize(),
             navigation = {
                 if (navigator.isOnTopLevelRoot) {
                     AppFloatingNavBar(
@@ -135,14 +135,14 @@ fun MainShell(modifier: Modifier = Modifier) {
                     )
                 }
             },
-            content = { contentModifier ->
+            content = {
                 NavDisplay(
                     entries = rememberAppNavEntries(navigator, entryProvider),
                     onBack = { navigator.goBack() },
                     transitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
                     popTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
                     predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
-                    modifier = contentModifier,
+                    modifier = Modifier.fillMaxSize(),
                 )
             },
         )
