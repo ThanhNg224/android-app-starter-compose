@@ -80,7 +80,10 @@ class FloatingNavigationLayoutTest {
             )
         }
 
-        fun assertPadding(barDp: Int, insetPx: Int) {
+        fun assertPadding(
+            barDp: Int,
+            insetPx: Int,
+        ) {
             rule.runOnIdle {
                 assertTrue(pads.isNotEmpty())
                 val (safe, measured) = pads.last()
