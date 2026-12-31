@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -60,6 +61,8 @@ import com.thanhng224.androidcomposebase.core.ui.components.AppSecondaryButton
 import com.thanhng224.androidcomposebase.core.ui.components.AppSwitchRow
 import com.thanhng224.androidcomposebase.core.ui.theme.AndroidComposeBaseTheme
 import com.thanhng224.androidcomposebase.core.ui.theme.Dimens
+import com.thanhng224.androidcomposebase.presentation.appContentWindowInsets
+import com.thanhng224.androidcomposebase.presentation.withoutBottom
 
 // State components keep their size caller-controlled. heightIn here provides a useful gallery
 // preview while still allowing content to grow at large font scales.
@@ -101,13 +104,14 @@ private fun DesignSystemContent(
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
+        contentWindowInsets = appContentWindowInsets(),
         topBar = {
             AppCenterTopBar(title = stringResource(R.string.design_system_title))
         },
         modifier = modifier.fillMaxSize().imePadding(),
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding.withoutBottom()).consumeWindowInsets(innerPadding),
             contentAlignment = Alignment.TopCenter,
         ) {
             LazyColumn(
@@ -117,7 +121,7 @@ private fun DesignSystemContent(
                         start = Dimens.spaceLarge,
                         end = Dimens.spaceLarge,
                         top = Dimens.spaceMedium,
-                        bottom = Dimens.spaceLarge,
+                        bottom = innerPadding.calculateBottomPadding() + Dimens.spaceLarge,
                     ),
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceMedium),
             ) {

@@ -100,7 +100,17 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: ./gradlew :app:connectedDebugAndroidTest :core:ui:connectedDebugAndroidTest --stacktrace
+          script: |
+            ./gradlew :app:connectedDebugAndroidTest :core:ui:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.revision="$GITHUB_SHA" --stacktrace
+            bash scripts/capture-foundation.sh
+
+      - name: Upload synthetic gallery captures
+        uses: actions/upload-artifact@v7
+        with:
+          name: foundation-captures
+          path: foundation-captures/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload UI test reports
         if: always()

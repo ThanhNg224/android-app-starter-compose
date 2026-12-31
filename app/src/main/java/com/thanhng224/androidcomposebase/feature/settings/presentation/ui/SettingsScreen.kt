@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -75,6 +76,8 @@ import com.thanhng224.androidcomposebase.core.ui.theme.Dimens
 import com.thanhng224.androidcomposebase.feature.settings.presentation.state.SettingsUiEvent
 import com.thanhng224.androidcomposebase.feature.settings.presentation.state.SettingsUiState
 import com.thanhng224.androidcomposebase.feature.settings.presentation.viewmodel.SettingsViewModel
+import com.thanhng224.androidcomposebase.presentation.appContentWindowInsets
+import com.thanhng224.androidcomposebase.presentation.withoutBottom
 
 @Composable
 public fun SettingsScreen(
@@ -116,6 +119,7 @@ public fun SettingsContent(
     )
 
     Scaffold(
+        contentWindowInsets = appContentWindowInsets(),
         topBar = {
             AppCenterTopBar(title = stringResource(R.string.settings_title))
         },
@@ -125,7 +129,7 @@ public fun SettingsContent(
         modifier = modifier.fillMaxSize(),
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding.withoutBottom()).consumeWindowInsets(innerPadding),
             contentAlignment = Alignment.TopCenter,
         ) {
             LazyColumn(
@@ -135,7 +139,7 @@ public fun SettingsContent(
                         start = Dimens.spaceLarge,
                         end = Dimens.spaceLarge,
                         top = Dimens.spaceMedium,
-                        bottom = Dimens.spaceLarge,
+                        bottom = innerPadding.calculateBottomPadding() + Dimens.spaceLarge,
                     ),
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceMedium),
             ) {
